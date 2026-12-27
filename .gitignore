@@ -1,0 +1,2 @@
+# Real passwords stay out of Git
+.env
