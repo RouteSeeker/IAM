@@ -10,7 +10,7 @@ I didn't want to install tools just to tick them off, so the lab follows a story
 
 | Day | What happens to us | What we add | Guide |
 |---|---|---|---|
-| 0 | We're 77 people in seven departments, with one list of who they are | Active Directory | Coming |
+| 0 | We're 77 people in seven departments, with one list of who they are | Active Directory | [Read it](journal/00.The%20Company%20and%20the%20Plan.md) |
 | 1 | We look after every account by hand, and it's too many | midPoint | Coming |
 | 2 | Our new tool doesn't know a single person yet | midPoint reads AD | Coming |
 | 3 | Every new app gives us another password | Keycloak, single sign-on | Coming |
@@ -49,7 +49,7 @@ The steps in a guide are split into **Do this**, **Why?** and **Check it**. Near
 
 | Tool | Version | Its job |
 |---|---|---|
-| Windows Server | 2022 | Active Directory and DNS |
+| Windows Server | 2019 (free evaluation) | Active Directory and DNS |
 | Ubuntu Server | 22.04 | Runs the apps in Docker |
 | midPoint | 4.11.1 | Decides who gets which access |
 | Keycloak | 26.8.2 | One login for all apps |

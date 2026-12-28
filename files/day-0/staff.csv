@@ -1,0 +1,78 @@
+Login,FirstName,LastName,Department,JobTitle,Office,Phone,StartDate,Description
+adelina.middleton,Adelina,Middleton,HR,HR Manager,Nairobi,+254 20 000 1001,2014-09-01,[mgr-HR] Leads the HR team
+adonis.hodges,Adonis,Hodges,Engineering,Software Engineer,Nairobi,+254 20 000 1002,2023-09-28,[ENG] Builds the customer portal
+aiden.santana,Aiden,Santana,HR,Recruiter,Nairobi,+254 20 000 1003,2025-04-04,[HR] Finds new colleagues
+alan.byrd,Alan,Byrd,ICT,Network Engineer,Kisumu,+254 20 000 1004,2019-02-25,[ICT] Keeps the network up
+ali.coleman,Ali,Coleman,ICT,Helpdesk Technician,Kisumu,+254 20 000 1005,2024-09-27,[ICT] First to answer when something breaks
+alijah.collier,Alijah,Collier,Operation,Operations Officer,Mombasa,+254 20 000 1006,2022-09-19,[OPE] Plans the week
+ameer.bradley,Ameer,Bradley,HR,HR Officer,Nairobi,+254 20 000 1007,2024-06-03,[HR] Keeps the staff files in order
+amelia.schneider,Amelia,Schneider,Operation,Operation Manager,Nairobi,+254 20 000 1008,2017-01-26,[mgr-OPE] Leads the operations team
+ansley.bishop,Ansley,Bishop,HR,HR Officer,Nairobi,+254 20 000 1009,2026-03-12,[HR] Answers questions about leave
+aspyn.koch,Aspyn,Koch,Consultants,Senior Consultant,Mombasa,+254 20 000 1010,2017-10-02,[CON] Runs the biggest client projects
+azalea.white,Azalea,White,Engineering,Software Engineer,Mombasa,+254 20 000 1011,2024-07-30,[ENG] Fixes the bugs nobody else can find
+azariah.cox,Azariah,Cox,Finance,Accountant,Nairobi,+254 20 000 1012,2022-12-12,[FIN] Pays the suppliers
+bellamy.villalobos,Bellamy,Villalobos,Engineering,Test Engineer,Nairobi,+254 20 000 1013,2024-11-20,[ENG] Tries to break it before customers do
+bode.olsen,Bode,Olsen,ICT,IAM Administrator,Nairobi,+254 20 000 1014,2018-11-27,[ICT] Decides who gets which access
+bria.mcintyre,Bria,McIntyre,Sales,Sales Executive,Nairobi,+254 20 000 1015,2019-02-06,[SAL] Brings in new customers
+camilo.ayers,Camilo,Ayers,ICT,Systems Administrator,Nairobi,+254 20 000 1016,2025-08-14,[ICT] Looks after the servers
+clare.valenciaalfaro,Clare,ValenciaAlfaro,Operation,Logistics Officer,Nairobi,+254 20 000 1017,2022-06-16,[OPE] Gets deliveries where they need to be
+dallas.mcintosh,Dallas,McIntosh,Sales,Sales Executive,Nairobi,+254 20 000 1018,2021-12-31,[SAL] Looks after our oldest customers
+daniella.ochoa,Daniella,Ochoa,ICT,ICT Manager,Nairobi,+254 20 000 1019,2016-02-10,[mgr-ICT] Leads the ICT team
+dario.duran,Dario,Duran,Sales,Sales Support Officer,Kisumu,+254 20 000 1020,2023-10-05,[SAL] Prepares the quotes
+dax.harrison,Dax,Harrison,Sales,Sales Executive,Mombasa,+254 20 000 1021,2025-02-25,[SAL] Sells at the coast
+elaine.morrow,Elaine,Morrow,Operation,Operations Officer,Mombasa,+254 20 000 1022,2018-11-09,[OPE] Looks after the Mombasa office
+eliezer.mejia,Eliezer,Mejia,Sales,Marketing Officer,Mombasa,+254 20 000 1023,2019-01-03,[SAL] Runs the website and social media
+emanuel.bryant,Emanuel,Bryant,Sales,Sales Executive,Kisumu,+254 20 000 1024,2024-04-02,[SAL] Sells in the west of the country
+emerson.coffey,Emerson,Coffey,HR,Training Officer,Nairobi,+254 20 000 1025,2021-03-24,[HR] Plans the courses and workshops
+estrella.buckley,Estrella,Buckley,Operation,Warehouse Officer,Nairobi,+254 20 000 1026,2025-03-26,[OPE] Knows where everything is
+evelyn.hart,Evelyn,Hart,Engineering,Software Engineer,Nairobi,+254 20 000 1027,2026-01-13,[ENG] Builds the tools the other teams use
+fabian.reyes,Fabian,Reyes,Sales,Sales Manager,Nairobi,+254 20 000 1028,2017-03-28,[mgr-SAL] Leads the Sales team
+fox.chambers,Fox,Chambers,Sales,Sales Support Officer,Nairobi,+254 20 000 1029,2022-09-26,[SAL] Follows up after every sale
+giselle.james,Giselle,James,Engineering,Senior Software Engineer,Nairobi,+254 20 000 1030,2019-12-30,[ENG] Reviews every change before it goes live
+haisley.stephens,Haisley,Stephens,Operation,Logistics Officer,Nairobi,+254 20 000 1031,2023-08-04,[OPE] Deals with the transport companies
+hakeem.valencia,Hakeem,Valencia,Consultants,Business Consultant,Kisumu,+254 20 000 1032,2023-09-06,[CON] Helps clients fix slow processes
+hayley.shaffer,Hayley,Shaffer,ICT,Helpdesk Technician,Kisumu,+254 20 000 1033,2024-09-24,[ICT] Resets the forgotten passwords
+jasmine.parks,Jasmine,Parks,Finance,Accountant,Nairobi,+254 20 000 1034,2023-07-05,[FIN] Sends the invoices
+jaxson.swanson,Jaxson,Swanson,Operation,Procurement Officer,Nairobi,+254 20 000 1035,2020-11-25,[OPE] Buys what the company needs
+jimena.stein,Jimena,Stein,Finance,Payroll Officer,Nairobi,+254 20 000 1036,2024-04-29,[FIN] Makes sure everyone gets paid on time
+jimmy.grimes,Jimmy,Grimes,ICT,Network Engineer,Kisumu,+254 20 000 1037,2023-05-17,[ICT] Connects the offices to each other
+joaquin.little,Joaquin,Little,HR,Recruiter,Nairobi,+254 20 000 1038,2023-10-03,[HR] Runs the first interviews
+juliana.hobbs,Juliana,Hobbs,Consultants,Business Consultant,Nairobi,+254 20 000 1039,2020-07-08,[CON] Runs workshops with new clients
+kamari.bennett,Kamari,Bennett,Engineering,Software Engineer,Mombasa,+254 20 000 1040,2018-07-20,[ENG] Keeps the mobile app running
+katie.glenn,Katie,Glenn,Sales,Marketing Officer,Kisumu,+254 20 000 1041,2023-11-14,[SAL] Organises the events
+kayla.bryant,Kayla,Bryant,ICT,Security Analyst,Kisumu,+254 20 000 1042,2024-12-23,[ICT] Watches for strange logins
+khalid.stone,Khalid,Stone,Engineering,Test Engineer,Nairobi,+254 20 000 1043,2019-08-07,[ENG] Tests every new release
+kimberly.washington,Kimberly,Washington,ICT,Systems Administrator,Nairobi,+254 20 000 1044,2019-05-15,[ICT] Makes the backups and tests them
+kyree.dougherty,Kyree,Dougherty,HR,HR Officer,Nairobi,+254 20 000 1045,2025-01-10,[HR] Prepares the contracts
+lawrence.bruce,Lawrence,Bruce,Consultants,Risk Consultant,Mombasa,+254 20 000 1046,2025-07-24,[CON] Finds what could go wrong in a project
+layne.fisher,Layne,Fisher,HR,HR Officer,Nairobi,+254 20 000 1047,2023-04-07,[HR] Welcomes people on their first day
+layne.roberts,Layne,Roberts,Finance,Accountant,Nairobi,+254 20 000 1048,2026-01-05,[FIN] Follows up on late payments
+leighton.gillespie,Leighton,Gillespie,Finance,Senior Accountant,Nairobi,+254 20 000 1049,2018-01-22,[FIN] Closes the books every month
+lillie.house,Lillie,House,HR,Training Officer,Nairobi,+254 20 000 1050,2024-04-11,[HR] Teaches the safety course
+lyanna.robinson,Lyanna,Robinson,Engineering,Engineering Manager,Nairobi,+254 20 000 1051,2017-10-03,[mgr-ENG] Leads the Engineering team
+magnolia.salinas,Magnolia,Salinas,ICT,Helpdesk Technician,Kisumu,+254 20 000 1052,2025-04-03,[ICT] Sets up laptops for new people
+mario.hodges,Mario,Hodges,Finance,Accountant,Nairobi,+254 20 000 1053,2023-08-18,[FIN] Checks the travel expenses
+mazikee.orr,Mazikee,Orr,Engineering,Design Engineer,Mombasa,+254 20 000 1054,2022-07-05,[ENG] Draws how a new product should work
+mckenzie.miller,Mckenzie,Miller,Consultants,Senior Consultant,Nairobi,+254 20 000 1055,2016-08-25,[CON] Checks the work before clients see it
+naya.jordan,Naya,Jordan,Finance,Financial Analyst,Nairobi,+254 20 000 1056,2021-01-06,[FIN] Works on the yearly budget
+noel.lu,Noel,Lu,HR,HR Officer,Nairobi,+254 20 000 1057,2018-02-07,[HR] Tells ICT who joins and who leaves
+odin.mahoney,Odin,Mahoney,Finance,Accountant,Nairobi,+254 20 000 1058,2018-05-16,[FIN] Matches the bank statements
+paityn.cox,Paityn,Cox,Consultants,Business Consultant,Nairobi,+254 20 000 1059,2024-09-12,[CON] Writes the proposals clients say yes to
+parker.patton,Parker,Patton,Operation,Operations Officer,Kisumu,+254 20 000 1060,2023-02-20,[OPE] Looks after the Kisumu office
+peter.arnold,Peter,Arnold,Consultants,Junior Consultant,Kisumu,+254 20 000 1061,2026-09-29,[CON] Collects the numbers for client reports
+rafael.hill,Rafael,Hill,Finance,Financial Analyst,Nairobi,+254 20 000 1062,2022-01-14,[FIN] Explains the numbers to the managers
+rayan.villalobos,Rayan,Villalobos,Finance,Payroll Officer,Nairobi,+254 20 000 1063,2020-12-01,[FIN] Handles taxes and pensions
+rayne.ellis,Rayne,Ellis,Finance,Finance Manager,Nairobi,+254 20 000 1064,2016-09-21,[mgr-FIN] Leads the Finance team
+remington.moody,Remington,Moody,Engineering,Software Engineer,Nairobi,+254 20 000 1065,2026-08-07,[ENG] Connects our systems to each other
+riley.wilcox,Riley,Wilcox,Operation,Procurement Officer,Kisumu,+254 20 000 1066,2022-11-14,[OPE] Compares the suppliers
+robert.murray,Robert,Murray,Consultants,Business Consultant,Mombasa,+254 20 000 1067,2024-04-03,[CON] Looks after clients at the coast
+rosalyn.poole,Rosalyn,Poole,Operation,Warehouse Officer,Mombasa,+254 20 000 1068,2018-05-18,[OPE] Counts the stock every month
+sabrina.huber,Sabrina,Huber,HR,HR Officer,Nairobi,+254 20 000 1069,2021-07-21,[HR] Looks after staff outside Nairobi
+shiloh.berger,Shiloh,Berger,ICT,Security Analyst,Nairobi,+254 20 000 1070,2019-02-07,[ICT] Keeps the systems patched
+simone.lozano,Simone,Lozano,Consultants,Consultant Manager,Nairobi,+254 20 000 1071,2016-06-16,[mgr-CON] Leads the consultants
+skylar.hunter,Skylar,Hunter,Consultants,Risk Consultant,Mombasa,+254 20 000 1072,2023-10-12,[CON] Checks contracts for surprises
+tori.lynn,Tori,Lynn,Sales,Sales Executive,Nairobi,+254 20 000 1073,2020-01-20,[SAL] Works with the big accounts
+vanessa.oliver,Vanessa,Oliver,Operation,Operations Officer,Kisumu,+254 20 000 1074,2018-09-21,[OPE] Keeps the office running
+vihaan.diaz,Vihaan,Diaz,Consultants,Junior Consultant,Mombasa,+254 20 000 1075,2026-01-28,[CON] Prepares the slides and the site visits
+walter.matthews,Walter,Matthews,Engineering,Design Engineer,Nairobi,+254 20 000 1076,2026-05-20,[ENG] Makes the screens easy to use
+yasmin.blevins,Yasmin,Blevins,Sales,Sales Support Officer,Kisumu,+254 20 000 1077,2019-08-23,[SAL] Keeps the customer list clean
