@@ -91,7 +91,7 @@ services:
     volumes:
       - midpoint_home:/opt/midpoint/var   # shared with the real midPoint box below
     networks: [iam-net]
-    mem_limit: 1536m                   # the helper needs about 1 GB. With less it can be stopped
+    mem_limit: 2048m                   # the helper needs about 1 GB. With less it can be stopped
                                        # halfway and still say "Exited (0)", with no tables made.
 
   # -------------------------------------------------------------------
@@ -127,7 +127,7 @@ services:
     volumes:
       - midpoint_home:/opt/midpoint/var   # midPoint's files saved outside the box
     networks: [iam-net]
-    mem_limit: 1536m
+    mem_limit: 2048m
 
 # ---------------------------------------------------------------------
 # A tiny SQL script that the database runs ONE time, on its very first start.

@@ -12,7 +12,7 @@ I didn't want to install tools just to tick them off, so the lab follows a story
 |---|---|---|---|
 | 0 | We're 77 people in seven departments, with one list of who they are | Active Directory | [Read it](journal/00.The%20Company%20and%20the%20Plan.md) |
 | 1 | We look after every account by hand, and it's too many | midPoint | [Read it](journal/01.Install%20midPoint%20with%20Docker.md) |
-| 2 | Our new tool doesn't know a single person yet | midPoint reads AD | Coming |
+| 2 | Our new tool doesn't know a single person yet | midPoint reads AD | [Read it](journal/02.midPoint%20reads%20Active%20Directory.md) |
 | 3 | Every new app gives us another password | Keycloak, single sign-on | Coming |
 | 4 | One stolen password could now open everything | Phone codes (MFA) | Coming |
 | 5 | HR hires someone and tells us too late | HorillaHR | Coming |

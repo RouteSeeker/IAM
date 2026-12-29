@@ -1,0 +1,23 @@
+<!-- Day 2: puts every AD folder (OU) inside its parent folder. No names or addresses to change. -->
+<inbound xmlns:q="http://prism.evolveum.com/xml/ns/public/query-3">
+    <name>dn-to-parent-org</name>
+    <strength>strong</strength>
+    <expression>
+        <assignmentTargetSearch>
+            <targetType>OrgType</targetType>
+            <filter>
+                <q:equal>
+                    <q:path>identifier</q:path>
+                    <expression>
+                        <script>
+                            <code>input.substring(input.indexOf(',') + 1)</code>
+                        </script>
+                    </expression>
+                </q:equal>
+            </filter>
+        </assignmentTargetSearch>
+    </expression>
+    <target>
+        <path>assignment</path>
+    </target>
+</inbound>

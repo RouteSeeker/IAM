@@ -1,0 +1,65 @@
+<!-- Day 2: puts every person in their department, as member or as manager. No names or addresses to change. -->
+<attribute xmlns:q="http://prism.evolveum.com/xml/ns/public/query-3"
+           xmlns:org="http://midpoint.evolveum.com/xml/ns/public/common/org-3"
+           xmlns:ri="http://midpoint.evolveum.com/xml/ns/public/resource/instance-3">
+    <ref>ri:dn</ref>
+    <inbound>
+        <name>dn-to-org-member</name>
+        <strength>strong</strength>
+        <expression>
+            <assignmentTargetSearch>
+                <targetType>OrgType</targetType>
+                <filter>
+                    <q:equal>
+                        <q:path>identifier</q:path>
+                        <expression>
+                            <script>
+                                <code>input.substring(input.indexOf(',') + 1)</code>
+                            </script>
+                        </expression>
+                    </q:equal>
+                </filter>
+            </assignmentTargetSearch>
+        </expression>
+        <target>
+            <path>assignment</path>
+        </target>
+        <!-- everybody who isn't a manager, and everybody in Users DISABLED -->
+        <condition>
+            <script>
+                <code>input != null &amp;&amp; !(containsIgnoreCase(projection.attributes.title, 'manager') &amp;&amp; !containsIgnoreCase(input, 'OU=Users DISABLED,'))</code>
+            </script>
+        </condition>
+    </inbound>
+    <inbound>
+        <name>dn-to-org-manager</name>
+        <strength>strong</strength>
+        <expression>
+            <assignmentTargetSearch>
+                <targetType>OrgType</targetType>
+                <filter>
+                    <q:equal>
+                        <q:path>identifier</q:path>
+                        <expression>
+                            <script>
+                                <code>input.substring(input.indexOf(',') + 1)</code>
+                            </script>
+                        </expression>
+                    </q:equal>
+                </filter>
+                <assignmentProperties>
+                    <relation>org:manager</relation>
+                </assignmentProperties>
+            </assignmentTargetSearch>
+        </expression>
+        <target>
+            <path>assignment</path>
+        </target>
+        <!-- only people with "manager" in their job title, and not in Users DISABLED -->
+        <condition>
+            <script>
+                <code>input != null &amp;&amp; containsIgnoreCase(projection.attributes.title, 'manager') &amp;&amp; !containsIgnoreCase(input, 'OU=Users DISABLED,')</code>
+            </script>
+        </condition>
+    </inbound>
+</attribute>
