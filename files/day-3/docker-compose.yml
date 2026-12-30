@@ -1,0 +1,222 @@
+# =====================================================================
+#  IAM HOME LAB  -  DAY 3: database + midPoint + Keycloak + a small test app
+#  Lives on the Ubuntu server at: ~/iam-labs/docker-compose.yml
+#
+#  HOW TO READ THIS FILE
+#  - Any line that starts with "#" is a NOTE for humans. Docker skips it.
+#  - This file is a recipe list. Each "service" is one box (container) to run.
+#  - Spaces matter! Never use the Tab key in this file.
+#
+#  DOORS (ports) ON THE SERVER:   8080 = midPoint    8180 = Keycloak
+#                                 8480 = the test app
+#
+#  PASSWORDS: none in here. They live in the file .env, in the same folder.
+#  !! The database users are made only ONCE, on the very first start.
+#  !! So fill in .env BEFORE you start anything.
+#
+#  Needs Docker Compose v2.23.1 or newer (for the "configs: content:" block).
+# =====================================================================
+
+# The project's name. Docker puts it in front of volume and network names.
+name: iam-lab
+
+# "services" = the list of boxes we want.
+services:
+
+  # -------------------------------------------------------------------
+  # BOX 1: iam-db  =  the shared database (PostgreSQL)
+  # Every app needs a place to remember things (users, roles, settings).
+  # One database SERVER with a separate database for each app uses far
+  # less RAM than giving every app its own database server.
+  # -------------------------------------------------------------------
+  iam-db:
+    image: postgres:17-alpine          # the recipe: PostgreSQL version 17, small "alpine" edition
+    container_name: iam-db             # the box's name, so other boxes can find it as "iam-db"
+    restart: unless-stopped            # if the server reboots, start this box again by itself
+    environment:                       # settings handed to the box when it starts
+      POSTGRES_USER: postgres          # the database "head teacher" account
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?missing in .env}
+      # ${...} means "take it from the .env file". ":?" means "stop if it isn't there".
+      # midPoint needs this exact way of sorting text
+      POSTGRES_INITDB_ARGS: "--lc-collate=en_US.utf8 --lc-ctype=en_US.utf8"
+    command: >                         # start Postgres with small memory settings (saves RAM)
+      postgres
+      -c shared_buffers=128MB
+      -c max_connections=150
+      -c work_mem=4MB
+    configs:                           # put our little SQL script (at the bottom) inside the box.
+      - source: create-databases       # Postgres runs scripts in this folder on its FIRST start only.
+        target: /docker-entrypoint-initdb.d/01-create-databases.sql
+    volumes:
+      - iam_db_data:/var/lib/postgresql/data   # save the data OUTSIDE the box, so it survives
+    networks: [iam-net]                # join our private road between boxes
+    mem_limit: 512m                    # never use more than 512 MB of RAM
+    # NOTE: no "ports:" here on purpose. Only the apps talk to the database,
+    # over the private road. No door to the outside = safer.
+    healthcheck:                       # every 10 s Docker asks "are you ready?"
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  # -------------------------------------------------------------------
+  # BOX 2: midpoint-init  =  a helper that runs ONCE, then stops
+  # It builds midPoint's empty tables in the database, like putting up
+  # empty shelves in a new library before any books arrive.
+  # "Exited (0)" afterwards is GOOD news: 0 means "finished, no errors".
+  # -------------------------------------------------------------------
+  midpoint-init:
+    image: evolveum/midpoint:4.11.1-alpine
+    container_name: midpoint-init
+    depends_on:                        # wait until the database says "I'm ready" (healthy)
+      iam-db:
+        condition: service_healthy
+    command: >                         # build the tables, but only if they don't exist yet
+      bash -c "
+      cd /opt/midpoint ;
+      bin/midpoint.sh init-native ;
+      echo ' - - - - - - ' ;
+      bin/ninja.sh -B info >/dev/null 2>/tmp/ninja.log ;
+      grep -q \"ERROR\" /tmp/ninja.log && (
+      bin/ninja.sh run-sql --create --mode REPOSITORY  ;
+      bin/ninja.sh run-sql --create --mode AUDIT
+      ) ||
+      echo -e '\\n Repository init is not needed...' ;
+      "
+    environment:                       # how to reach midPoint's own database
+      - MP_SET_midpoint_repository_jdbcUsername=midpoint
+      - MP_SET_midpoint_repository_jdbcPassword=${MIDPOINT_DB_PASSWORD:?missing in .env}
+      - MP_SET_midpoint_repository_jdbcUrl=jdbc:postgresql://iam-db:5432/midpoint
+      - MP_SET_midpoint_repository_database=postgresql
+      - MP_INIT_CFG=/opt/midpoint/var
+    volumes:
+      - midpoint_home:/opt/midpoint/var   # shared with the real midPoint box below
+    networks: [iam-net]
+    mem_limit: 2048m                   # the helper needs about 1 GB. With less it can be stopped
+                                       # halfway and still say "Exited (0)", with no tables made.
+
+  # -------------------------------------------------------------------
+  # BOX 3: midpoint  =  the IGA "brain"   ->  http://<your server>:8080/midpoint
+  # Decides who should have which accounts and access, and checks it.
+  # -------------------------------------------------------------------
+  midpoint:
+    image: evolveum/midpoint:4.11.1-alpine
+    container_name: midpoint
+    restart: unless-stopped
+    depends_on:
+      midpoint-init:                   # only start after the helper finished with no errors
+        condition: service_completed_successfully
+      iam-db:
+        condition: service_healthy
+    command: ["/opt/midpoint/bin/midpoint.sh", "container"]
+    ports:
+      - "8080:8080"                    # outside door 8080 -> inside door 8080
+    environment:
+      - MP_SET_midpoint_repository_jdbcUsername=midpoint
+      - MP_SET_midpoint_repository_jdbcPassword=${MIDPOINT_DB_PASSWORD:?missing in .env}
+      - MP_SET_midpoint_repository_jdbcUrl=jdbc:postgresql://iam-db:5432/midpoint
+      - MP_SET_midpoint_repository_database=postgresql
+      - MP_UNSET_midpoint_repository_hibernateHbm2ddl=1
+      - MP_NO_ENV_COMPAT=1
+      # First password for the web login "administrator". Only used on a brand-new install.
+      # midPoint's rule: 8+ characters with an upper case letter, a lower case letter and a number.
+      - MP_SET_midpoint_administrator_initialPassword=${MIDPOINT_ADMIN_PASSWORD:?missing in .env}
+      # Java memory: start at 512 MB, never grow above 1 GB (keeps the laptop usable)
+      - MP_MEM_INIT=512m
+      - MP_MEM_MAX=1024m
+      - TZ=${TIMEZONE:-Africa/Nairobi}  # TIMEZONE from .env, or Nairobi if it isn't there
+    volumes:
+      - midpoint_home:/opt/midpoint/var   # midPoint's files saved outside the box
+    networks: [iam-net]
+    mem_limit: 2048m
+
+  # -------------------------------------------------------------------
+  # BOX 4: keycloak  =  Single Sign-On (one login for many apps)
+  #   ->  http://<your server>:8180/admin
+  # "start-dev" = lab mode: plain HTTP is allowed. We switch to HTTPS later.
+  # -------------------------------------------------------------------
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.8.2
+    container_name: keycloak
+    restart: unless-stopped
+    depends_on:
+      iam-db:
+        condition: service_healthy
+    command: ["start-dev"]
+    ports:
+      - "8180:8080"                    # outside door 8180 -> Keycloak's inside door 8080
+                                       # (midPoint already owns outside door 8080)
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin                   # first admin login
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD:?missing in .env}
+      KC_DB: postgres                                      # use PostgreSQL...
+      KC_DB_URL: jdbc:postgresql://iam-db:5432/keycloak    # ...the "keycloak" database on iam-db
+      KC_DB_USERNAME: keycloak
+      KC_DB_PASSWORD: ${KEYCLOAK_DB_PASSWORD:?missing in .env}
+      KC_HEALTH_ENABLED: "true"
+      # Java may use at most 65% of this box's 1 GB limit
+      JAVA_OPTS_KC_HEAP: "-XX:MaxRAMPercentage=65 -XX:InitialRAMPercentage=25"
+      TZ: ${TIMEZONE:-Africa/Nairobi}
+    networks: [iam-net]
+    mem_limit: 1024m
+
+  # -------------------------------------------------------------------
+  # BOX 5: sso-test  =  our small test app   ->  http://<your server>:8480
+  # It has no passwords of its own. It asks Keycloak "who is this?" and
+  # shows the answer.
+  # "profiles" means: this box SLEEPS until .env says COMPOSE_PROFILES=sso-test
+  # "build" means: Docker makes this box from our own recipe, in the folder
+  # sso-test-app, instead of downloading a ready-made one.
+  # -------------------------------------------------------------------
+  sso-test:
+    build: ./sso-test-app              # the folder with Dockerfile, app.py and requirements.txt
+    image: iam-lab/sso-test-app:1.0    # the name Docker gives the finished box
+    container_name: sso-test
+    profiles: ["sso-test"]
+    restart: unless-stopped
+    ports:
+      - "8480:8000"                    # outside door 8480 -> inside door 8000
+    environment:
+      PUBLIC_URL: "http://${SERVER_ADDRESS:-}:8480"      # how browsers reach this app
+      KEYCLOAK_URL: "http://${SERVER_ADDRESS:-}:8180"    # how browsers AND this app reach Keycloak
+      REALM: ${REALM:-}                                  # the realm our people are in
+      OIDC_CLIENT_ID: sso-test-oidc                      # must match the first client in Keycloak
+      OIDC_CLIENT_SECRET: ${OIDC_CLIENT_SECRET:-}        # from Keycloak: the client's Credentials tab
+      SAML_ENTITY_ID: sso-test-saml                      # must match the second client in Keycloak
+      REQUIRED_GROUP: ${REQUIRED_GROUP:-}                # empty = everybody may come in
+      TZ: ${TIMEZONE:-Africa/Nairobi}
+    networks: [iam-net]
+    mem_limit: 128m
+
+# ---------------------------------------------------------------------
+# A tiny SQL script that the database runs ONE time, on its very first start.
+# It makes one user + one database for each app, so no app can read another
+# app's data (that's "least privilege"). The passwords come from the .env file.
+# We already make the databases for later days (keycloak, horilla, guacamole),
+# so we can add those apps then without resetting anything.
+# ---------------------------------------------------------------------
+configs:
+  create-databases:
+    content: |
+      CREATE USER midpoint  WITH PASSWORD '${MIDPOINT_DB_PASSWORD:?missing in .env}';
+      CREATE DATABASE midpoint  OWNER midpoint;
+      CREATE USER keycloak  WITH PASSWORD '${KEYCLOAK_DB_PASSWORD:?missing in .env}';
+      CREATE DATABASE keycloak  OWNER keycloak;
+      CREATE USER horilla   WITH PASSWORD '${HORILLA_DB_PASSWORD:?missing in .env}';
+      CREATE DATABASE horilla   OWNER horilla;
+      CREATE USER guacamole WITH PASSWORD '${GUACAMOLE_DB_PASSWORD:?missing in .env}';
+      CREATE DATABASE guacamole OWNER guacamole;
+      \connect midpoint
+      CREATE EXTENSION IF NOT EXISTS intarray;
+      CREATE EXTENSION IF NOT EXISTS pg_trgm;
+
+# The private road that all our boxes share. They find each other by name.
+networks:
+  iam-net:
+    driver: bridge
+
+# Named storage boxes that live OUTSIDE the containers, so data survives
+# when a container is deleted or updated. ("docker compose down -v" deletes them!)
+volumes:
+  iam_db_data:
+  midpoint_home:
