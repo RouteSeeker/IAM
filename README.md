@@ -14,7 +14,7 @@ I didn't want to install tools just to tick them off, so the lab follows a story
 | 1 | We look after every account by hand, and it's too many | midPoint | [Read it](journal/01.Install%20midPoint%20with%20Docker.md) |
 | 2 | Our new tool doesn't know a single person yet | midPoint reads AD | [Read it](journal/02.midPoint%20reads%20Active%20Directory.md) |
 | 3 | Every new app gives us another password | Keycloak, single sign-on | [Read it](journal/03.One%20Login%20with%20Keycloak.md) |
-| 4 | One stolen password could now open everything | Phone codes (MFA) | Coming |
+| 4 | One stolen password could now open everything | Phone codes (MFA) | [Read it](journal/04.A%20Second%20Key%20on%20Your%20Phone.md) |
 | 5 | HR hires someone and tells us too late | HorillaHR | Coming |
 | 6 | Someone leaves, and someone else is hacked | A kill switch | Coming |
 | 7 | People change jobs and keep their old access | Joiner, mover, leaver | Coming |
